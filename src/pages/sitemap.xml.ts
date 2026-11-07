@@ -1,6 +1,6 @@
 export const GET = async (): Promise<Response> => {
   const BASE = "https://installmykitchen.co.uk";
-  const LASTMOD = "2026-06-27";
+  const LASTMOD = "2026-11-07";
 
   // ── Static pages ────────────────────────────────────────────────────────────
   const corePages = [
