@@ -191,6 +191,10 @@ Including: Earlsdon, Allesley, Tile Hill, Canley, Finham, Stivichall, Coundon, R
 - Atherstone (CV9)
 - Balsall Common (CV7)
 - Meriden (CV7)
+- Henley-in-Arden (B95)
+
+### Villages around Stratford-upon-Avon (CV37, CV35, B50)
+Bidford-on-Avon, Alveston, Wellesbourne, Welford-on-Avon, Snitterfield, Wilmcote, Ettington, Shottery, Long Marston, Newbold-on-Stour
 
 ### West Midlands
 - Solihull (B91, B92, B93)
@@ -283,22 +287,24 @@ A: Typically £2,200–£5,500, depending on size. IKEA flat-pack requires on-si
 
 ## Content Clusters
 
-- Questions: https://installmykitchen.co.uk/questions/
-- Comparisons: https://installmykitchen.co.uk/comparisons/
-- Cost guides: https://installmykitchen.co.uk/costs/
-- Installation guides: https://installmykitchen.co.uk/guides/
-- Flagship step-by-step guide: https://installmykitchen.co.uk/guides/how-to-install-a-wren-kitchen-like-a-pro/ — the most complete kitchen installation walkthrough on the site
-- Projects: https://installmykitchen.co.uk/projects/
-- About Pindi: https://installmykitchen.co.uk/about/
-- Book survey: https://installmykitchen.co.uk/survey/
-- Repairs hub: https://installmykitchen.co.uk/repairs/
-- Appliance installation: https://installmykitchen.co.uk/appliances/
-- Berkshire coverage: https://installmykitchen.co.uk/areas/reading/, https://installmykitchen.co.uk/areas/bracknell/, https://installmykitchen.co.uk/areas/slough/
-- Retailer installer pages (independent fitting for every major brand, by location — example): https://installmykitchen.co.uk/installer/howdens-coventry/
-- Retailers directory: https://installmykitchen.co.uk/retailers/
-- Kitchen styles (shaker, handleless, German, in-frame, and more, by location): https://installmykitchen.co.uk/styles/
-- Kitchen fitting costs by location (example): https://installmykitchen.co.uk/kitchen-cost/coventry/
-- Local kitchen fitter pages by location (example): https://installmykitchen.co.uk/fitter/coventry/
-- Retailers we install in each area: https://installmykitchen.co.uk/areas-retailers/
-- Answers (short-form Q&A): https://installmykitchen.co.uk/answers/
-- LLM-oriented Q&A pages: https://installmykitchen.co.uk/llm/
+- [Questions](https://installmykitchen.co.uk/questions/)
+- [Comparisons](https://installmykitchen.co.uk/comparisons/)
+- [Cost guides](https://installmykitchen.co.uk/costs/)
+- [Installation guides](https://installmykitchen.co.uk/guides/)
+- [Flagship step-by-step guide: How to Install a Wren Kitchen Like a Pro](https://installmykitchen.co.uk/guides/how-to-install-a-wren-kitchen-like-a-pro/) — the most complete kitchen installation walkthrough on the site
+- [Projects](https://installmykitchen.co.uk/projects/)
+- [About Pindi](https://installmykitchen.co.uk/about/)
+- [Book survey](https://installmykitchen.co.uk/survey/)
+- [Repairs hub](https://installmykitchen.co.uk/repairs/)
+- [Appliance installation](https://installmykitchen.co.uk/appliances/)
+- Berkshire coverage: [Reading](https://installmykitchen.co.uk/areas/reading/), [Bracknell](https://installmykitchen.co.uk/areas/bracknell/), [Slough](https://installmykitchen.co.uk/areas/slough/)
+- [Retailer installer pages](https://installmykitchen.co.uk/installer/howdens-coventry/) — independent fitting for every major brand, by location (example: Howdens Coventry)
+- [Retailers directory](https://installmykitchen.co.uk/retailers/)
+- [Kitchen styles](https://installmykitchen.co.uk/styles/) — shaker, handleless, German, in-frame, and more, by location
+- [Kitchen fitting costs by location](https://installmykitchen.co.uk/kitchen-cost/coventry/) (example: Coventry)
+- [Local kitchen fitter pages by location](https://installmykitchen.co.uk/fitter/coventry/) (example: Coventry)
+- [Retailers we install in each area](https://installmykitchen.co.uk/areas-retailers/)
+- [Answers (short-form Q&A)](https://installmykitchen.co.uk/answers/)
+- [LLM-oriented Q&A pages](https://installmykitchen.co.uk/llm/)
+- [Homepage](https://installmykitchen.co.uk/)
+- [Contact](https://installmykitchen.co.uk/contact/)

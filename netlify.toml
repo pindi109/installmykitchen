@@ -20,6 +20,11 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [context.deploy-preview]
   command = "npm run build"
 
@@ -68,4 +73,9 @@
 [[redirects]]
   from = "/kitchen-fitter-stratford-upon-avon/"
   to = "/fitter/stratford-upon-avon/"
+  status = 301
+
+[[redirects]]
+  from = "/kitchen-fitter-henley-in-arden/"
+  to = "/fitter/henley-in-arden/"
   status = 301

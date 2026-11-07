@@ -134,8 +134,20 @@ const faqItems = [
   allFaqs[(faqOffset + 3) % allFaqs.length],
 ];
 
-// Nearby area links — 3 from nearby array
-const nearbyAreaSlugs = (nearby as string[]).slice(0, 3);
+// Nearby area links — 3 from nearby array. Style pages only exist for the
+// original 33 towns, so filter the nearby[] list to covered slugs first —
+// otherwise a nearby Stratford-area village (added 2026-11-06, no style
+// pages of its own) would produce a broken link.
+const STYLE_COVERED_SLUGS = new Set([
+  "coventry", "canley", "tile-hill", "earlsdon", "allesley",
+  "binley", "wyken", "walsgrave", "finham", "stivichall",
+  "coundon", "radford", "rugby", "nuneaton", "bedworth",
+  "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
+  "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+  "reading", "bracknell", "slough", "maidenhead", "windsor",
+  "wokingham", "newbury", "ascot",
+]);
+const nearbyAreaSlugs = (nearby as string[]).filter((s) => STYLE_COVERED_SLUGS.has(s)).slice(0, 3);
 const nearbyLinks = nearbyAreaSlugs.map((nearbySlug) => {
   const nearbyLoc = locationsData.find((l) => l.slug === nearbySlug);
   return nearbyLoc

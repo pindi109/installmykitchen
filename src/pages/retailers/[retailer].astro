@@ -27,6 +27,21 @@ export function getStaticPaths() {
 const { retailer } = Astro.props;
 const { slug, displayName, description, installNote } = retailer;
 
+// Installer pages only exist for the original 33 towns — the Stratford-area
+// villages added 2026-11-06 have no /installer/ page of their own, so exclude
+// them from the "by area" installer-page grid below (their areas-retailers
+// link above still works, since that route covers all locations).
+const INSTALLER_COVERED_SLUGS = new Set([
+  "coventry", "canley", "tile-hill", "earlsdon", "allesley",
+  "binley", "wyken", "walsgrave", "finham", "stivichall",
+  "coundon", "radford", "rugby", "nuneaton", "bedworth",
+  "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
+  "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+  "reading", "bracknell", "slough", "maidenhead", "windsor",
+  "wokingham", "newbury", "ascot",
+]);
+const installerCoveredLocations = locationsData.filter((loc) => INSTALLER_COVERED_SLUGS.has(loc.slug));
+
 const canonical = `https://installmykitchen.co.uk/retailers/${slug}/`;
 
 // Title — ≤60 chars, abbreviated where necessary
@@ -295,7 +310,7 @@ const serviceSchema = {
     <div class="container">
       <h2 class="text-2xl font-bold mb-2" style="color: var(--navy);">Kitchen Fitting in {displayName} — By Area</h2>
       <p class="mb-6 max-w-2xl" style="color: var(--text-soft); font-size: 0.9375rem;">
-        We install {displayName} kitchens across all 33 of our service areas. Select your area to see the full list of retailers we fit in that location — including {displayName}.
+        We install {displayName} kitchens across all {locationsData.length} of our service areas. Select your area to see the full list of retailers we fit in that location — including {displayName}.
       </p>
       <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.625rem; list-style: none; padding: 0; margin: 0;">
         {locationsData.map((loc) => (
@@ -316,7 +331,7 @@ const serviceSchema = {
       <h2 class="text-2xl font-bold mb-2" style="color: var(--navy);">{displayName} Kitchen Installation by Area</h2>
       <p class="mb-6" style="color: var(--text-soft); font-size: 0.9375rem;">We install {displayName} kitchens across Coventry, Warwickshire and Berkshire. Select your area for full local details.</p>
       <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.625rem; list-style: none; padding: 0; margin: 0;">
-        {locationsData.map((loc) => (
+        {installerCoveredLocations.map((loc) => (
           <li>
             <a href={`/installer/${slug}-${loc.slug}/`}
                style="display: block; padding: 0.625rem 0.875rem; background: #fff; border: 1px solid #E5E7EB; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--navy); text-decoration: none;">

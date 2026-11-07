@@ -169,9 +169,21 @@ const allLinks: { label: string; href: string; description: string }[] = [
 // Surfaces the /installer/{brand}-{location}/ pages from location-based
 // content so a visitor booking a survey can jump straight to their retailer's
 // installer page for the same area.
+// Installer pages only exist for the original 33 towns — the Stratford-area villages
+// added 2026-11-06 fall back to the retailer's general hub page instead.
+const INSTALLER_COVERED_SLUGS = new Set([
+  "coventry", "canley", "tile-hill", "earlsdon", "allesley",
+  "binley", "wyken", "walsgrave", "finham", "stivichall",
+  "coundon", "radford", "rugby", "nuneaton", "bedworth",
+  "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
+  "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+  "reading", "bracknell", "slough", "maidenhead", "windsor",
+  "wokingham", "newbury", "ascot",
+]);
+const hasInstallerCoverage = INSTALLER_COVERED_SLUGS.has(slug);
 const retailerLinks: { label: string; href: string; description: string }[] = retailersData.map((retailer) => ({
   label: `${retailer.displayName} Installation in ${name}`,
-  href: `/installer/${retailer.slug}-${slug}/`,
+  href: hasInstallerCoverage ? `/installer/${retailer.slug}-${slug}/` : `/retailers/${retailer.slug}/`,
   description: `Independent ${retailer.displayName} kitchen fitting in ${name} — fixed-price quote.`,
 }));
 

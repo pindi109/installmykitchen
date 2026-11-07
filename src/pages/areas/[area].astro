@@ -27,6 +27,21 @@ export function getStaticPaths() {
 const { location } = Astro.props;
 const { name, slug, county, description, nearby } = location;
 
+// Installer and style pages only exist for the original 33 towns — the
+// Stratford-area villages added 2026-11-06 fall back to each retailer's/
+// style's general hub page instead of a non-existent location combination.
+const INSTALLER_COVERED_SLUGS = new Set([
+  "coventry", "canley", "tile-hill", "earlsdon", "allesley",
+  "binley", "wyken", "walsgrave", "finham", "stivichall",
+  "coundon", "radford", "rugby", "nuneaton", "bedworth",
+  "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
+  "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+  "reading", "bracknell", "slough", "maidenhead", "windsor",
+  "wokingham", "newbury", "ascot",
+]);
+const hasInstallerCoverage = INSTALLER_COVERED_SLUGS.has(slug);
+const hasStyleCoverage = INSTALLER_COVERED_SLUGS.has(slug);
+
 const canonical = `https://installmykitchen.co.uk/areas/${slug}/`;
 
 // Title — kept ≤60 chars where possible
@@ -359,7 +374,7 @@ const serviceSchema = {
       <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 0;">
         {retailersData.map((r) => (
           <li>
-            <a href={`/installer/${r.slug}-${slug}/`}
+            <a href={hasInstallerCoverage ? `/installer/${r.slug}-${slug}/` : `/retailers/${r.slug}/`}
                style="display: block; padding: 0.75rem 1rem; background: #fff; border: 1px solid #E5E7EB; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--navy); text-decoration: none; transition: border-color 0.15s;"
                onmouseover="this.style.borderColor='var(--teal)'"
                onmouseout="this.style.borderColor='#E5E7EB'">
@@ -379,7 +394,7 @@ const serviceSchema = {
       <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin: 0;">
         {stylesData.map((s) => (
           <li>
-            <a href={`/styles/${s.slug}-${slug}/`}
+            <a href={hasStyleCoverage ? `/styles/${s.slug}-${slug}/` : `/styles/${s.slug}/`}
                style="display: block; padding: 0.75rem 1rem; background: var(--bg-light); border: 1px solid #E5E7EB; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--navy); text-decoration: none; transition: border-color 0.15s;"
                onmouseover="this.style.borderColor='var(--teal)'"
                onmouseout="this.style.borderColor='#E5E7EB'">

@@ -43,6 +43,21 @@ const stylesSentence = typicalKitchenStyles && typicalKitchenStyles.length > 0
 // locally, to sit alongside Wren and Howdens (relevant everywhere) in the
 // "Retailer Delivery & Fitting Notes" section below.
 const retailerBySlug = Object.fromEntries(retailersData.map((r) => [r.slug, r]));
+
+// Installer pages only exist for the original 33 towns — the Stratford-area
+// villages added 2026-11-06 are scoped to core + repairs + appliances only.
+// Link to the retailer's general hub page instead of a non-existent
+// /installer/{brand}-{location}/ combination for those villages.
+const INSTALLER_COVERED_SLUGS = new Set([
+  "coventry", "canley", "tile-hill", "earlsdon", "allesley",
+  "binley", "wyken", "walsgrave", "finham", "stivichall",
+  "coundon", "radford", "rugby", "nuneaton", "bedworth",
+  "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
+  "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+  "reading", "bracknell", "slough", "maidenhead", "windsor",
+  "wokingham", "newbury", "ascot",
+]);
+const hasInstallerCoverage = INSTALLER_COVERED_SLUGS.has(slug);
 const styleText = (typicalKitchenStyles || []).join(" ").toLowerCase();
 let localStyleRetailerSlug = "symphony";
 if (styleText.includes("german")) {
@@ -224,7 +239,7 @@ const relatedLinks = [
           {retailersData.map((retailer) => (
             <li role="listitem">
               <a
-                href={`/installer/${retailer.slug}-${slug}/`}
+                href={hasInstallerCoverage ? `/installer/${retailer.slug}-${slug}/` : `/retailers/${retailer.slug}/`}
                 class="retailer-card"
                 aria-label={`${retailer.displayName} kitchen installation in ${name}`}
               >

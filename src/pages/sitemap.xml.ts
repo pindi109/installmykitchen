@@ -63,7 +63,7 @@ export const GET = async (): Promise<Response> => {
     "what-size-kitchen-can-you-fit",
   ];
 
-  // ── Area slugs (33) ──────────────────────────────────────────────────────────
+  // ── Area slugs (44) ──────────────────────────────────────────────────────────
   const areaSlugs = [
     "coventry",
     "canley",
@@ -90,6 +90,17 @@ export const GET = async (): Promise<Response> => {
     "stratford-upon-avon",
     "southam",
     "atherstone",
+    "bidford-on-avon",
+    "alveston",
+    "wellesbourne",
+    "welford-on-avon",
+    "snitterfield",
+    "wilmcote",
+    "ettington",
+    "shottery",
+    "long-marston",
+    "newbold-on-stour",
+    "henley-in-arden",
     "reading",
     "bracknell",
     "slough",
@@ -153,13 +164,16 @@ export const GET = async (): Promise<Response> => {
     "wokingham", "newbury", "ascot",
   ];
 
-  // ── Fitter location slugs (all 33) ──────────────────────────────────────────
+  // ── Fitter location slugs (all 44) ──────────────────────────────────────────
   const fitterLocations = [
     "coventry", "canley", "tile-hill", "earlsdon", "allesley",
     "binley", "wyken", "walsgrave", "finham", "stivichall",
     "coundon", "radford", "rugby", "nuneaton", "bedworth",
     "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
     "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+    "bidford-on-avon", "alveston", "wellesbourne", "welford-on-avon", "snitterfield",
+    "wilmcote", "ettington", "shottery", "long-marston", "newbold-on-stour",
+    "henley-in-arden",
     "reading", "bracknell", "slough", "maidenhead", "windsor",
     "wokingham", "newbury", "ascot",
   ];
@@ -497,7 +511,7 @@ export const GET = async (): Promise<Response> => {
   // ── /repairs/ hub ───────────────────────────────────────────────────────────
   lines.push(url("/repairs/", "weekly", "0.8"));
 
-  // ── /repairs/[job]-[location]/  (17 × 15 = 255) ────────────────────────────
+  // ── /repairs/[job]-[location]/  (17 × 33 = 561) ────────────────────────────
   const remedialJobSlugs = [
     "kitchen-door-replacement", "kitchen-cupboard-door-replacement",
     "integrated-appliance-door-fitting", "washing-machine-door-fitting",
@@ -510,9 +524,16 @@ export const GET = async (): Promise<Response> => {
     "kitchen-finishing-after-diy-install",
   ];
   const remedialLocations = [
-    "coventry", "solihull", "leamington-spa", "warwick", "kenilworth",
-    "nuneaton", "rugby", "reading", "bracknell", "slough",
-    "maidenhead", "windsor", "wokingham", "newbury", "ascot",
+    "coventry", "rugby", "nuneaton", "bedworth", "leamington-spa",
+    "kenilworth", "warwick", "solihull", "stratford-upon-avon", "southam",
+    "atherstone", "hinckley", "balsall-common", "meriden", "earlsdon",
+    "canley", "tile-hill", "allesley", "finham", "stivichall",
+    "coundon", "radford", "binley", "wyken", "walsgrave",
+    "bidford-on-avon", "alveston", "wellesbourne", "welford-on-avon", "snitterfield",
+    "wilmcote", "ettington", "shottery", "long-marston", "newbold-on-stour",
+    "henley-in-arden",
+    "reading", "bracknell", "slough", "maidenhead", "windsor",
+    "wokingham", "newbury", "ascot",
   ];
   for (const job of remedialJobSlugs) {
     for (const loc of remedialLocations) {
@@ -520,7 +541,7 @@ export const GET = async (): Promise<Response> => {
     }
   }
 
-  // ── /repairs/[brand]-[job]-[location]/  (5 × 4 × 15 = 300) ────────────────
+  // ── /repairs/[brand]-[job]-[location]/  (5 × 4 × 33 = 660) ────────────────
   const repairBrandSlugs = ["wren", "howdens", "magnet", "ikea", "wickes"];
   const repairJobSlugs = [
     "kitchen-door-replacement", "kitchen-hinge-replacement",
@@ -534,7 +555,7 @@ export const GET = async (): Promise<Response> => {
     }
   }
 
-  // ── /appliances/[appliance]-[location]/  (5 × 15 = 75) ────────────────────
+  // ── /appliances/[appliance]-[location]/  (5 × 33 = 165) ────────────────────
   const applianceSlugs = [
     "integrated-dishwasher-installation",
     "integrated-fridge-installation",

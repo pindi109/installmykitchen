@@ -17,12 +17,41 @@ import retailersData from "../../data/retailers.json";
 
 const PRIORITY_REMEDIAL_SLUGS = [
   "coventry",
-  "solihull",
-  "leamington-spa",
-  "warwick",
-  "kenilworth",
-  "nuneaton",
   "rugby",
+  "nuneaton",
+  "bedworth",
+  "leamington-spa",
+  "kenilworth",
+  "warwick",
+  "solihull",
+  "stratford-upon-avon",
+  "southam",
+  "atherstone",
+  "hinckley",
+  "balsall-common",
+  "meriden",
+  "earlsdon",
+  "canley",
+  "tile-hill",
+  "allesley",
+  "finham",
+  "stivichall",
+  "coundon",
+  "radford",
+  "binley",
+  "wyken",
+  "walsgrave",
+  "bidford-on-avon",
+  "alveston",
+  "wellesbourne",
+  "welford-on-avon",
+  "snitterfield",
+  "wilmcote",
+  "ettington",
+  "shottery",
+  "long-marston",
+  "newbold-on-stour",
+  "henley-in-arden",
   "reading",
   "bracknell",
   "slough",
@@ -36,12 +65,41 @@ const PRIORITY_REMEDIAL_SLUGS = [
 export function getStaticPaths() {
   const PRIORITY_REMEDIAL_SLUGS = [
     "coventry",
-    "solihull",
-    "leamington-spa",
-    "warwick",
-    "kenilworth",
-    "nuneaton",
     "rugby",
+    "nuneaton",
+    "bedworth",
+    "leamington-spa",
+    "kenilworth",
+    "warwick",
+    "solihull",
+    "stratford-upon-avon",
+    "southam",
+    "atherstone",
+    "hinckley",
+    "balsall-common",
+    "meriden",
+    "earlsdon",
+    "canley",
+    "tile-hill",
+    "allesley",
+    "finham",
+    "stivichall",
+    "coundon",
+    "radford",
+    "binley",
+    "wyken",
+    "walsgrave",
+    "bidford-on-avon",
+    "alveston",
+    "wellesbourne",
+    "welford-on-avon",
+    "snitterfield",
+    "wilmcote",
+    "ettington",
+    "shottery",
+    "long-marston",
+    "newbold-on-stour",
+    "henley-in-arden",
     "reading",
     "bracknell",
     "slough",
@@ -108,12 +166,18 @@ const titleTier2 = `${titleJobName} ${location.name} | Install My Kitchen`;
 // back to a bare "IMK" abbreviation (inconsistent branding, means nothing to
 // a searcher). Google displays the site name in SERPs from og:site_name
 // regardless of what the <title> itself contains.
+// Try keeping the full "Kitchen ..." job name once the suffix is dropped,
+// before falling back to the stripped titleJobName/shortJobName — otherwise
+// the primary keyword's "kitchen" word disappears for long location names
+// (e.g. Stratford-upon-Avon) even though there was room to keep it.
+const titleTier3Full = `${job.name} in ${location.name}`;
 const titleTier3 = `${titleJobName} in ${location.name}`;
 const titleTier4 = `${shortJobName} ${location.name}`;
 const title =
   titleTier1.length <= 60 ? titleTier1
   : titleTier2.length <= 60 ? titleTier2
   : titleTier2.length <= 65 ? titleTier2
+  : titleTier3Full.length <= 65 ? titleTier3Full
   : titleTier3.length <= 65 ? titleTier3
   : titleTier4;
 

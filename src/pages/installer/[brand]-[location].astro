@@ -144,8 +144,20 @@ const faqItems = [
   allFaqs[(faqOffset + 3) % allFaqs.length],
 ];
 
-// Nearby combos — pick 2 nearby areas paired with same retailer
-const nearbyAreaSlugs = (nearby as string[]).slice(0, 2);
+// Nearby combos — pick 2 nearby areas paired with same retailer. Installer
+// pages only exist for the original 33 towns, so filter the nearby[] list to
+// covered slugs first — otherwise a nearby Stratford-area village (added
+// 2026-11-06, no installer page of its own) would produce a broken link.
+const INSTALLER_COVERED_SLUGS = new Set([
+  "coventry", "canley", "tile-hill", "earlsdon", "allesley",
+  "binley", "wyken", "walsgrave", "finham", "stivichall",
+  "coundon", "radford", "rugby", "nuneaton", "bedworth",
+  "hinckley", "leamington-spa", "kenilworth", "warwick", "balsall-common",
+  "meriden", "solihull", "stratford-upon-avon", "southam", "atherstone",
+  "reading", "bracknell", "slough", "maidenhead", "windsor",
+  "wokingham", "newbury", "ascot",
+]);
+const nearbyAreaSlugs = (nearby as string[]).filter((s) => INSTALLER_COVERED_SLUGS.has(s)).slice(0, 2);
 const nearbyComboLinks = nearbyAreaSlugs.map((nearbySlug) => {
   const nearbyLoc = locationsData.find((l) => l.slug === nearbySlug);
   return nearbyLoc
