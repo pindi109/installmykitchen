@@ -1,0 +1,106 @@
+---
+// Real client reviews for Pindi Sahota's kitchen installation and building work,
+// shared with the sister site berkshirebespokebuilders.co.uk (same tradesman,
+// same real customers — not invented for this site).
+const reviews = [
+  {
+    quote: "I'm absolutely delighted with my new extension-kitchen. Pindi advised throughout on the design and how to make the absolute best of the space. He had some amazing ideas which really contributed to the overall 'wow' factor and I've received numerous compliments on it. Pindi and his team are exceptionally diligent and hard working — really skilled at their trade. Can't recommend them enough.",
+    name: "Dr Emma Holdsworth",
+  },
+  {
+    quote: "I am very happy with the end result. I was very impressed with every step of the process — a very professional and hardworking team. They carried out the whole job which included ripping out the old kitchen, tiling, fitting all the units and appliances, and painting the walls and ceiling. An excellent job.",
+    name: "Chris Oakes",
+  },
+  {
+    quote: "Pindi did a fantastic job with my kitchen. He understood my requirements from the start and I was very happy with the finished result. His workmanship was exceptional, he was incredibly thorough and he was always very responsive to my queries. I would thoroughly recommend Pindi to anyone considering a new kitchen.",
+    name: "Lisa Creek",
+  },
+  {
+    quote: "Thanks again for the job and your ideas — it really looks amazing. If you ever need a reference or someone to look at your work, don't hesitate. You guys work very hard. Well done!!",
+    name: "Dr Gurdeep Arley",
+  },
+  {
+    quote: "I used Pindi Sahota for a house conversion, all works were carried out professionally.",
+    name: "Aniket Patel",
+  },
+  {
+    quote: "Pindi is an excellent tradesman. His attention to detail is second to none and he's a really nice guy to work with. Highly recommend.",
+    name: "James Graham",
+  },
+];
+---
+
+<section class="section reviews-section" aria-labelledby="reviews-heading">
+  <div class="container">
+    <p class="section-eyebrow" style="text-align: center;">Client Reviews</p>
+    <h2 id="reviews-heading" class="text-center text-2xl md:text-3xl font-bold mb-3" style="color: var(--charcoal);">
+      What Our Clients Say
+    </h2>
+    <p class="text-center text-sm mb-10 max-w-xl mx-auto" style="color: var(--text-soft);">
+      Reviews reflect projects personally overseen by Pindi Sahota across his kitchen installation and building work.
+    </p>
+    <ul class="reviews-grid" role="list">
+      {reviews.map((review) => (
+        <li class="review-card" role="listitem">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-quote">&ldquo;{review.quote}&rdquo;</p>
+          <p class="review-name">{review.name}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews-section {
+    background: #fff;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .reviews-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .review-card {
+    background: var(--bg-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+  }
+
+  .review-quote {
+    font-size: 0.9375rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+    font-style: italic;
+    flex: 1;
+    margin: 0;
+  }
+
+  .review-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin: 0;
+  }
+</style>
