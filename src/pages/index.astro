@@ -11,6 +11,7 @@ import CTA from "../components/CTA.astro";
 import TrustStrip from "../components/TrustStrip.astro";
 import WhatHappensNext from "../components/WhatHappensNext.astro";
 import KitchenMarquee from "../components/KitchenMarquee.astro";
+import ReviewsSection from "../components/ReviewsSection.astro";
 
 const siteSchema = {
   "@context": "https://schema.org",
@@ -79,6 +80,17 @@ const siteSchema = {
       "jobTitle": "Kitchen Installation Specialist",
       "description": "30 years of kitchen installation experience. Founder of Install My Kitchen. Based in Coventry.",
       "worksFor": { "@id": "https://installmykitchen.co.uk/#business" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://installmykitchen.co.uk/#transformation-video",
+      "name": "Kitchen Transformation by Install My Kitchen — Coventry",
+      "description": "Time-lapse kitchen transformation by Install My Kitchen: a damaged, dated kitchen in Coventry renovated into a modern navy blue fitted kitchen.",
+      "thumbnailUrl": "https://installmykitchen.co.uk/assets/video/kitchen-transformation-poster.jpg",
+      "contentUrl": "https://installmykitchen.co.uk/assets/video/kitchen-transformation.mp4",
+      "uploadDate": "2026-11-28T13:02:00+00:00",
+      "duration": "PT12S",
+      "publisher": { "@id": "https://installmykitchen.co.uk/#business" }
     }
   ]
 };
@@ -131,6 +143,11 @@ const areas = [
   description="Expert independent kitchen installation across Coventry, Warwickshire and Berkshire. We fit kitchens from Wren, Howdens, IKEA and more. Survey from £195."
   canonical="https://installmykitchen.co.uk/"
   noHero={true}
+  heroPreload={{
+    href: "/assets/hero-home.webp",
+    imagesrcset: "/assets/hero-home-mobile.webp 760w, /assets/hero-home.webp 1536w",
+    imagesizes: "(min-width: 1024px) 50vw, 100vw",
+  }}
 >
   <!-- Schema -->
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
@@ -171,6 +188,8 @@ const areas = [
     <div class="hero-right" aria-hidden="true">
       <img
         src="/assets/hero-home.webp"
+        srcset="/assets/hero-home-mobile.webp 760w, /assets/hero-home.webp 1536w"
+        sizes="(min-width: 1024px) 50vw, 100vw"
         alt="Install My Kitchen — professional kitchen installation specialist in Coventry"
         class="hero-img"
         width="1536"
@@ -229,11 +248,63 @@ const areas = [
     </div>
   </section>
 
+  <!-- ══════════════════════════════ KITCHEN TRANSFORMATION VIDEO ══ -->
+  <section class="section" style="background: #fff;" aria-labelledby="transformation-heading">
+    <div class="container">
+      <div class="transformation-grid">
+        <figure class="transformation-figure">
+          <video
+            class="transformation-video"
+            width="1280"
+            height="720"
+            poster="/assets/video/kitchen-transformation-poster.jpg"
+            controls
+            preload="none"
+            playsinline
+            aria-label="Time-lapse kitchen transformation by Install My Kitchen: a damaged, dated Coventry kitchen renovated into a modern navy blue fitted kitchen"
+          >
+            <source src="/assets/video/kitchen-transformation.webm" type="video/webm" />
+            <source src="/assets/video/kitchen-transformation.mp4" type="video/mp4" />
+            <img
+              src="/assets/video/kitchen-transformation-poster.jpg"
+              alt="Before and after kitchen transformation by Install My Kitchen — damaged, worn cabinets replaced with a modern navy blue fitted kitchen in Coventry"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </video>
+        </figure>
+        <div class="transformation-copy">
+          <p class="section-eyebrow">See It In Action</p>
+          <h2 id="transformation-heading" class="text-2xl md:text-3xl lg:text-4xl font-bold mb-6" style="color: var(--charcoal);">
+            Watch a Real Kitchen Transformation
+          </h2>
+          <p class="about-para">
+            This is what a kitchen transformation looks like with Install My Kitchen — tired, damaged cabinets stripped out and replaced with a modern fitted kitchen, finished to the detail that only comes from 30 years on the tools.
+          </p>
+          <p class="about-para">
+            Because we're independent and not tied to any retailer showroom, you get a full kitchen transformation for a slice of the cost of a retailer fitting team — with a fixed-price survey, honest advice, and no hidden extras along the way.
+          </p>
+          <a href="/survey/" class="btn-primary mt-4 inline-flex items-center gap-2">
+            Start Your Transformation
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═════════════════════════════════════ SUPPLIER LOGOS ════════ -->
   <SupplierLogos heading="We Install Kitchens From All Major Suppliers" />
 
   <!-- ═══════════════════════════════ KITCHEN INSPIRATION MARQUEE ═══ -->
   <KitchenMarquee />
+
+  <!-- ═══════════════════════════════════════ REVIEWS ═══════════ -->
+  <ReviewsSection />
 
   <!-- ══════════════════════════════════ PINDI SAHOTA ══════════ -->
   <section style="padding: 60px 0; background: var(--bg-light);">
@@ -926,7 +997,7 @@ const areas = [
   }
 
   .urgency-highlight {
-    color: rgba(255, 255, 255, 0.85);
+    color: #fff;
     font-weight: 400;
   }
 
@@ -1056,6 +1127,34 @@ const areas = [
     color: var(--text-soft);
     line-height: 1.6;
     margin: 0;
+  }
+
+  /* ── Transformation video ── */
+  .transformation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .transformation-grid {
+      grid-template-columns: 3fr 2fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .transformation-figure {
+    margin: 0;
+  }
+
+  .transformation-video {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+    background: #000;
+    display: block;
   }
 
   /* ── About section ── */
