@@ -4,6 +4,7 @@ import heroManifest from "../../public/hero-manifest.json";
 import altTagsData from "../data/alt-tags.json";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import CookieConsent from "../components/CookieConsent.astro";
+import CrossPromoBanner from "../components/CrossPromoBanner.astro";
 import CostCalculator from "../components/CostCalculator.astro";
 import StickyEstimateBar from "../components/StickyEstimateBar.astro";
 
@@ -15,6 +16,7 @@ export interface Props {
   ogDescription?: string;
   ogImage?: string;
   noHero?: boolean; // pass true on pages with their own custom hero section
+  heroPreload?: { href: string; imagesrcset?: string; imagesizes?: string }; // for pages with noHero that still want their own LCP image preloaded
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   ogDescription,
   ogImage,
   noHero = false,
+  heroPreload,
 } = Astro.props;
 
 const resolvedCanonical = canonical ?? Astro.url.href;
@@ -59,8 +62,12 @@ const resolvedOgImage =
 
     <!-- Google Analytics — Consent Mode v2. Analytics cookies stay denied
          until the visitor accepts via the cookie banner (CookieConsent.astro);
-         GA then runs cookieless pings only. Ad signals are always denied. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-28PG5XP2T5"></script>
+         GA then runs cookieless pings only. Ad signals are always denied.
+         The dataLayer/gtag stub + consent/config calls run immediately (they
+         just queue into an array); the actual 175KB gtag.js library is only
+         fetched on first user interaction/idle, so it doesn't compete with
+         the font/hero image for bandwidth during the initial render. Queued
+         calls are processed as soon as the library loads either way. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -77,6 +84,23 @@ const resolvedOgImage =
       } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-28PG5XP2T5');
+
+      (function () {
+        let loaded = false;
+        function loadGtagScript() {
+          if (loaded) return;
+          loaded = true;
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-28PG5XP2T5';
+          document.head.appendChild(s);
+          events.forEach((e) => window.removeEventListener(e, loadGtagScript));
+          clearTimeout(fallback);
+        }
+        const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        events.forEach((e) => window.addEventListener(e, loadGtagScript, { passive: true, once: true }));
+        const fallback = setTimeout(loadGtagScript, 4000);
+      })();
     </script>
 
     <title>{title}</title>
@@ -102,13 +126,31 @@ const resolvedOgImage =
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts — self-hosted (see global.css @font-face); preloaded so the
+         browser fetches it immediately instead of discovering it via CSS. -->
+    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Preconnect to third parties used during initial load -->
+    <link rel="preconnect" href="https://analytics.ahrefs.com" />
+
+    <!-- Amy chat widget CSS -->
+    <link rel="stylesheet" href="/css/chat-widget.css" />
+
+    <!-- LCP image preload — manifest-driven hero (most pages) or a custom
+         hero a noHero page supplies via the heroPreload prop (e.g. homepage). -->
+    {!noHero && hasRealHero && (
+      <link rel="preload" as="image" href={heroSrc} fetchpriority="high" />
+    )}
+    {noHero && heroPreload && (
+      <link
+        rel="preload"
+        as="image"
+        href={heroPreload.href}
+        imagesrcset={heroPreload.imagesrcset}
+        imagesizes={heroPreload.imagesizes}
+        fetchpriority="high"
+      />
+    )}
 
     <!-- Global styles are injected by Astro via the frontmatter import below.
          DECISION: Imported in frontmatter (not <link>) so Astro/Vite bundles and
@@ -143,6 +185,9 @@ const resolvedOgImage =
       <slot />
     </main>
 
+    <!-- Sister-company cross-promo (Install My Bathroom) — every page, just above the footer -->
+    <CrossPromoBanner />
+
     <!-- Footer -->
     <slot name="footer" />
 
@@ -170,6 +215,9 @@ const resolvedOgImage =
 
     <!-- WhatsApp floating button — visible on all pages -->
     <WhatsAppButton />
+
+    <!-- Amy chat widget — visible on all pages -->
+    <script src="/js/chat-widget.js" defer></script>
 
     <!-- Cookie consent banner — UK GDPR/PECR -->
     <CookieConsent />

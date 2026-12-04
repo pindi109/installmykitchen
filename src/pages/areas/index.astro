@@ -8,6 +8,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import AnswerBlock from "../../components/AnswerBlock.astro";
 import FAQ from "../../components/FAQ.astro";
 import CTA from "../../components/CTA.astro";
+import ReviewsSection from "../../components/ReviewsSection.astro";
 
 const areas = [
   { name: "Coventry", slug: "coventry", desc: "City-wide coverage including all CV postcodes." },
@@ -127,6 +128,8 @@ const faqItems = [
 
     </div>
   </section>
+
+  <ReviewsSection />
 
   <!-- ═══════════════════════════════════════════ FAQ ═══════════ -->
   <section class="section" style="background: var(--bg-light);" aria-labelledby="faq-heading">

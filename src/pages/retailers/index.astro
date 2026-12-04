@@ -9,6 +9,7 @@ import AnswerBlock from "../../components/AnswerBlock.astro";
 import SupplierLogos from "../../components/SupplierLogos.astro";
 import FAQ from "../../components/FAQ.astro";
 import CTA from "../../components/CTA.astro";
+import ReviewsSection from "../../components/ReviewsSection.astro";
 import retailerData from "../../data/retailers.json";
 
 const retailers = [
@@ -207,6 +208,8 @@ const faqItems = [
 
   <!-- ═════════════════════════════════════ SUPPLIER LOGOS ════════ -->
   <SupplierLogos heading="All Major Suppliers Covered" />
+
+  <ReviewsSection />
 
   <!-- ═══════════════════════════════════════════ FAQ ═══════════ -->
   <section class="section" style="background: #fff;" aria-labelledby="faq-heading">

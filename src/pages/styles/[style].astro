@@ -9,6 +9,7 @@ import AnswerBlock from "../../components/AnswerBlock.astro";
 import FAQ from "../../components/FAQ.astro";
 import SupplierLogos from "../../components/SupplierLogos.astro";
 import CTA from "../../components/CTA.astro";
+import ReviewsSection from "../../components/ReviewsSection.astro";
 
 import stylesData from "../../data/styles.json";
 import faqsData from "../../data/faqs.json";
@@ -144,6 +145,8 @@ const areasForStyle = popularAreas[slug] ?? ["Coventry", "Kenilworth", "Leamingt
       </div>
     </div>
   </section>
+
+  <ReviewsSection />
 
   <!-- Installation considerations -->
   <section class="section">
